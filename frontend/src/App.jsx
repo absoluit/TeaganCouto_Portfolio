@@ -7,6 +7,7 @@ import Services from "./pages/services.jsx";
 import Reviews from "./pages/reviews.jsx";
 import Contact from "./pages/contact.jsx";
 import NotFound from "./pages/notFound.jsx";
+import ProjectList from "./pages/admin/projectList.jsx"; 
 import './css/style.css';
 
 function App() {
@@ -20,6 +21,7 @@ function App() {
           <Route path="services" element={<Services />} />
           <Route path="reviews" element={<Reviews />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="admin/projects" element={<ProjectList />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
