@@ -24,6 +24,7 @@ function App() {
           <Route path="contact" element={<Contact />} />
           <Route path="admin/projects" element={<ProjectList />} />
           <Route path="admin/projects/new" element={<ProjectForm />} />
+          <Route path="admin/projects/:id/edit" element={<ProjectForm />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

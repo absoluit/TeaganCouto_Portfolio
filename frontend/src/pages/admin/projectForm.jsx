@@ -1,40 +1,71 @@
-import { useState } from "react";
-import { useNavigate, Link } from "react-router-dom";
-import { createProject } from "../../services/projectsService";
+import { useEffect, useState } from "react";
+import { useNavigate, Link, useParams } from "react-router-dom";
+import {
+  createProject,
+  updateProject,
+  getProjectById,
+} from "../../services/projectsService";
 
 function ProjectForm() {
-const [form, setForm] = useState({
-  title: "",
-  completion: "",
-  description: "",
-  image: ""
-})
-const [error, setError] = useState(null);
-const [saving, setSaving] = useState(false);
-const navigate = useNavigate();
+  const [form, setForm] = useState({
+    title: "",
+    completion: "",
+    description: "",
+    image: "",
+  });
+  const [error, setError] = useState(null);
+  const [saving, setSaving] = useState(false);
+  const navigate = useNavigate();
+  const { id } = useParams();
+  const isEdit = Boolean(id);
+  const [loading, setLoading] = useState(isEdit);
 
-function handleChange(e) {
-  setForm((current) => 
-    ({ ...current, [e.target.name]: e.target.value }));
-}
+  useEffect(() => {
+    if (!isEdit) return;
 
-async function handleSubmit(e) {
-  e.preventDefault();
-  setError(null);
-  setSaving(true);
+    getProjectById(id)
+      .then((response) => {
+        const project = response.data;
+        if (!project) {
+          setError("Project not found.");
+          return;
+        }
+        setForm({
+          title: project.title ?? "",
+          description: project.description ?? "",
+          completion: project.completion?.slice(0, 10) ?? "",
+          image: project.image ?? "",
+        });
+      })
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
+  }, [id, isEdit]);
 
-  try {
-    await createProject(form);
-        navigate("/admin/projects");
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setSaving(false);
-      }
+  function handleChange(e) {
+    setForm((current) => ({ ...current, [e.target.name]: e.target.value }));
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setError(null);
+    setSaving(true);
+
+    try {
+      await (isEdit ? updateProject(id, form) : createProject(form));
+      navigate("/admin/projects");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSaving(false);
     }
+  }
+
+  if (loading) return <p>Loading..</p>;
 
   return (
     <form onSubmit={handleSubmit}>
+      <h1>{isEdit ? "Edit project" : "Add project"}</h1>
+
       {error && <p>Could not save: {error}</p>}
 
       <div>
@@ -76,7 +107,7 @@ async function handleSubmit(e) {
         <label htmlFor="image">Image (optional)</label>
         <input
           id="image"
-          type="file"
+          type="text"
           name="image"
           value={form.image}
           onChange={handleChange}
@@ -84,7 +115,7 @@ async function handleSubmit(e) {
       </div>
 
       <button type="submit" disabled={saving}>
-        {saving ? "Saving now." : "Save project"}
+        {saving ? "Saving now." : isEdit ? "Save changes" : "Save project"}
       </button>
       <Link to="/admin/projects">Cancel</Link>
     </form>

@@ -52,6 +52,9 @@ function ProjectList() {
           {projects.map((p) => (
             <li key={p.id}> 
               {p.title}{" "}
+              
+              <Link to={`/admin/projects/${p.id}/edit`}>Edit</Link>
+
               <button 
                 onClick={() => handleDelete(p)}
                 disabled={deletingId === p.id}
