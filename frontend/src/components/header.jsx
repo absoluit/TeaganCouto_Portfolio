@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import logo from "../assets/images/teagancouto_logo.png";
 
 function Header() {
@@ -5,22 +6,23 @@ function Header() {
     <header>
       <nav>
         {/* The logo stays visible while the main page links sit beside it. */}
-        <a className="logoLink" href="/">
+        <Link className="logoLink" to="/">
           <img
             className="logo"
             src= {logo}
             alt="Teagan Couto Logo"
           />
-        </a>
+        </Link>
 
         {/* These links match the routes configured in App.jsx. */}
         <ul className="navText">
-          <li><a href="/">Home</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/projects">Projects</a></li>
-          <li><a href="/services">Services</a></li>
-          <li><a href="/reviews">Reviews</a></li>
-          <li><a href="/contact">Contact</a></li>
+          <li><Link to="/">Home</Link></li>
+          <li><Link to="/about">About</Link></li>
+          <li><Link to="/projects">Projects</Link></li>
+          <li><Link to="/services">Services</Link></li>
+          <li><Link to="/reviews">Reviews</Link></li>
+          <li><Link to="/contact">Contact</Link></li>
+          <li><Link to="/admin">Admin</Link></li>
         </ul>
       </nav>
       <hr className="nav_line" />
