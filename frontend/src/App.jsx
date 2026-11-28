@@ -11,6 +11,8 @@ import ProjectList from "./pages/admin/projectList.jsx";
 import ProjectForm from "./pages/admin/projectForm.jsx";
 import ServiceList from "./pages/admin/serviceList.jsx";
 import ServiceForm from "./pages/admin/serviceForm.jsx";
+import ReferenceList from "./pages/admin/referenceList.jsx";
+import ReferenceForm from "./pages/admin/referenceForm.jsx";
 import "./css/style.css";
 
 function App() {
@@ -30,6 +32,9 @@ function App() {
           <Route path="admin/services" element={<ServiceList />} />
           <Route path="admin/services/new" element={<ServiceForm />} />
           <Route path="admin/services/:id/edit" element={<ServiceForm />} />
+          <Route path="admin/references" element={<ReferenceList />} />
+          <Route path="admin/references/new" element={<ReferenceForm />} />
+          <Route path="admin/references/:id/edit" element={<ReferenceForm />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
