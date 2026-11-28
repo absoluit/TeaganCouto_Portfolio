@@ -18,7 +18,7 @@ export function createProject(project) {
 }
 
 export function getProjectById(id) {
-  return request(`/api/projects/${id}`)
+  return request(`/api/projects/${id}`);
 }
 
 export function updateProject(id, project) {

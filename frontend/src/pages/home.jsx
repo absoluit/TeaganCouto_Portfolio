@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { featuredProjects } from "../data/constants.js";
 
 function Home() {
