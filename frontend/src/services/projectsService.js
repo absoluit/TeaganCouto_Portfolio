@@ -9,3 +9,10 @@ export function deleteProject(projectId) {
     method: "DELETE"
   });
 }
+
+export function createProject(project) {
+  return request("/api/projects", {
+    method: "POST",
+    body: JSON.stringify(project)
+  });
+}

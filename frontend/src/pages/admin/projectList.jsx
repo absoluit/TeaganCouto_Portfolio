@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { getProjects, deleteProject } from "../../services/projectsService.js";
+import { Link } from "react-router-dom";
 
 function ProjectList() {
   const [projects, setProjects] = useState([]);
@@ -42,6 +43,8 @@ function ProjectList() {
 
       {deleteError && <p>Could not delete: {deleteError}</p>}
 
+      <Link to="/admin/projects/new">Add project</Link> 
+      
       {projects.length === 0 ? (
         <p>No projects.</p>
       ) : (
