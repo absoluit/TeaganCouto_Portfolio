@@ -6,6 +6,7 @@ import Projects from "./pages/projects.jsx";
 import Services from "./pages/services.jsx";
 import Reviews from "./pages/reviews.jsx";
 import Contact from "./pages/contact.jsx";
+import AdminDashboard from "./pages/adminDashboard.jsx";
 import NotFound from "./pages/notFound.jsx";
 import ProjectList from "./pages/admin/projectList.jsx";
 import ProjectForm from "./pages/admin/projectForm.jsx";
@@ -26,6 +27,7 @@ function App() {
           <Route path="services" element={<Services />} />
           <Route path="reviews" element={<Reviews />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="admin" element={<AdminDashboard />} />
           <Route path="admin/projects" element={<ProjectList />} />
           <Route path="admin/projects/new" element={<ProjectForm />} />
           <Route path="admin/projects/:id/edit" element={<ProjectForm />} />
