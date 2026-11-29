@@ -1,6 +1,21 @@
-import { featuredProjects } from "../data/constants.js";
+import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import { getProjects } from "../services/projectsService";
 
 function Home() {
+  const [projects, setProjects] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    getProjects()
+      .then((response) => setProjects(response.data))
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
+  }, []);
+
+  const featuredProjects = projects.slice(0, 3);
+
   return (
     <main className="home">
       {/* Welcome message introducing the portfolio. */}
@@ -12,10 +27,10 @@ function Home() {
               Thank you for visiting my portfolio! I'm a passionate and
               dedicated software developer with a love for creating innovative
               and efficient solutions. Throughout this site, you will find a few
-              of my <a href="/projects">projects</a> and some information{" "}
-              <a href="about">about me</a>. I hope you enjoy your time here and
-              feel free to <a href="/contact">reach out</a> to me if you have
-              any questions or comments!
+              of my <Link to="/projects">projects</Link> and some information{" "}
+              <Link to="/about">about me</Link>. I hope you enjoy your time
+              here and feel free to <Link to="/contact">reach out</Link> to me
+              if you have any questions or comments!
             </p>
           </div>
         </div>
@@ -27,31 +42,40 @@ function Home() {
           <h2 className="featuredProjectsTitle">Featured Projects</h2>
         </div>
 
+        {loading && <p>One moment..</p>}
+        {error && <p>Something went wrong: {error}</p>}
+        {!loading && !error && featuredProjects.length === 0 && (
+          <p>No projects yet.</p>
+        )}
+
         <div className="featuredProjectsContainer">
           {featuredProjects.map((project) => (
-            <div className="featuredProjectCard" key={project.name}>
-              <a href={project.link} target="_blank" rel="noopener noreferrer">
+            <div className="featuredProjectCard" key={project.id}>
+              {project.image && (
                 <img
                   className="featuredProjectImage"
                   src={project.image}
-                  alt={project.name}
+                  alt={project.title}
                 />
-
-                <h3 className="featuredProjectName">{project.name}</h3>
-                <p className="featuredProjectDescription">
-                  {project.description}
+              )}
+              <h3 className="featuredProjectName">{project.title}</h3>
+              <p className="featuredProjectDescription">
+                {project.description}
+              </p>
+              {project.completion && (
+                <p className="featuredProjectLanguages">
+                  {project.completion.slice(0, 10)}
                 </p>
-                <p className="featuredProjectLanguages">{project.languages}</p>
-              </a>
+              )}
             </div>
           ))}
         </div>
 
         {/* Visitors can open the full project list from here. */}
         <div className="viewAllProjectsButtonContainer">
-          <a href="/projects" className="viewAllProjectsButton">
+          <Link to="/projects" className="viewAllProjectsButton">
             View All Projects
-          </a>
+          </Link>
         </div>
       </section>
     </main>
