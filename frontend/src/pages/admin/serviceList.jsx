@@ -41,7 +41,7 @@ function ServiceList() {
 
       {deleteError && <p>Could not delete: {deleteError}</p>}
 
-      <Link to="/admin/services/new">Add services</Link>
+      <Link to="/admin/services/new">Add service</Link>
 
       {services.length === 0 ? (
         <p>No services.</p>

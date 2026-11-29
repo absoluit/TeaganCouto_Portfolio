@@ -23,7 +23,6 @@ function Contact() {
   // This demo submission shows feedback, then resets the form after a short delay.
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log("Form submitted: ", formData);
     setSubmitted(true);
     setTimeout(() => {
       setFormData({ name: "", email: "", subject: "", message: "" });

@@ -41,7 +41,7 @@ function UserList() {
 
       {deleteError && <p>Could not delete: {deleteError}</p>}
 
-      <Link to="/admin/users/new">Add users</Link>
+      <Link to="/admin/users/new">Add user</Link>
 
       {users.length === 0 ? (
         <p>No users.</p>

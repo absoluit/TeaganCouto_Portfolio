@@ -41,7 +41,7 @@ function ReferenceList() {
 
       {deleteError && <p>Could not delete: {deleteError}</p>}
 
-      <Link to="/admin/references/new">Add references</Link>
+      <Link to="/admin/references/new">Add reference</Link>
 
       {references.length === 0 ? (
         <p>No references.</p>
