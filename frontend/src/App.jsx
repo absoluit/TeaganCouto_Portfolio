@@ -14,6 +14,8 @@ import ServiceList from "./pages/admin/serviceList.jsx";
 import ServiceForm from "./pages/admin/serviceForm.jsx";
 import ReferenceList from "./pages/admin/referenceList.jsx";
 import ReferenceForm from "./pages/admin/referenceForm.jsx";
+import UserList from "./pages/admin/userList.jsx";
+import UserForm from "./pages/admin/userForm.jsx";
 import "./css/style.css";
 
 function App() {
@@ -37,6 +39,9 @@ function App() {
           <Route path="admin/references" element={<ReferenceList />} />
           <Route path="admin/references/new" element={<ReferenceForm />} />
           <Route path="admin/references/:id/edit" element={<ReferenceForm />} />
+          <Route path="admin/users" element={<UserList />} />
+          <Route path="admin/users/new" element={<UserForm />} />
+          <Route path="admin/users/:id/edit" element={<UserForm />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
