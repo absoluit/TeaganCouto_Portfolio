@@ -1,6 +1,19 @@
-import { projects } from "../data/constants.js";
+import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import { getProjects } from "../services/projectsService";
 
 function Projects() {
+  const [projects, setProjects] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    getProjects()
+      .then((response) => setProjects(response.data))
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
+  }, []);
+
   return (
     <main className="projects">
       {/* Display every project from the shared project data. */}
@@ -9,35 +22,42 @@ function Projects() {
           <h2 className="projectsTitle">Projects</h2>
         </div>
 
+        {loading && <p>One moment..</p>}
+        {error && <p>Something went wrong: {error}</p>}
+        {!loading && !error && projects.length === 0 && <p>No projects yet.</p>}
+
         <div className="projectsContainer">
           {projects.map((project) => (
-            <div className="projectCard" key={project.name}>
-              <a href={project.link} target="_blank" rel="noopener noreferrer">
+            <div className="projectCard" key={project.id}>
+              {project.image && (
                 <img
                   className="projectImage"
                   src={project.image}
-                  alt={project.name}
+                  alt={project.title}
                 />
-                <h3 className="projectName">{project.name}</h3>
-                <p className="projectDescription">{project.description}</p>
-                <p className="projectLanguages">{project.languages}</p>
-              </a>
+              )}
+              <h3 className="projectName">{project.title}</h3>
+              <p className="projectDescription">{project.description}</p>
+              {project.completion && (
+                <p className="projectCompletion">
+                  {project.completion.slice(0, 10)}
+                </p>
+              )}
             </div>
           ))}
         </div>
       </section>
 
-      {/* A final call to action gives visitors an easy way to get in touch. */}
       <section className="reachOut">
         <div className="reachOutTitleContainer">
           <h2 className="reachOutTitle">Like what you see?</h2>
         </div>
         <p className="reachOutMessage">
-          Unfortunately this is the end of the list! 
-          But feel free to <a href="/contact">reach out</a> and we can create something together!
+          Unfortunately this is the end of the list! But feel free to{" "}
+          <Link to="/contact">reach out</Link> and we can create something
+          together!
         </p>
       </section>
-
     </main>
   );
 }
