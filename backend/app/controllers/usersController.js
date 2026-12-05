@@ -1,4 +1,33 @@
+import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
 import usersModel from '../models/usersModel.js';
+
+export async function signIn(req, res, next) {
+  try {
+    const { email, password } = req.body;
+    const user = await usersModel.findOne({ email });
+    const valid = user && (await bcrypt.compare(password, user.password));
+
+    if (!valid) {
+      return res.status(401).json({
+        success: false,
+        message: 'Invalid email or password.',
+      });
+    }
+
+    const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, {
+      expiresIn: '2h',
+    });
+
+    res.json({ 
+      success: true, 
+      message: 'Signed in successfully.',
+      token
+    });
+  } catch (error) {
+    next(error);
+  }
+}
 
 export async function getAllUsers(req, res, next) {
   try {
@@ -34,10 +63,13 @@ export async function getUserById(req, res, next) {
 
 export async function addUser(req, res, next) {
   try {
+    if (req.body.password) {
+      req.body.password = await bcrypt.hash(req.body.password, 10);
+    }
+
     let newUser = usersModel(req.body);
 
     let user = await usersModel.create(newUser);
-    console.log(user);
 
     res.json({
       success: true,
@@ -53,6 +85,11 @@ export async function addUser(req, res, next) {
 export async function updateUser(req, res, next) {
   try {
     let userId = req.params.id;
+    
+    if (req.body.password) {
+      req.body.password = await bcrypt.hash(req.body.password, 10);
+    }
+
     let updatedUser = usersModel(req.body);
     updatedUser._id = userId;
 
@@ -88,4 +125,4 @@ export async function deleteUser(req, res, next) {
     console.log(error)
     next(error);
   }
-} 
+}
