@@ -1,7 +1,16 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import logo from "../assets/images/teagancouto_logo.png";
 
 function Header() {
+  const { isAuthenticated, logout } = useAuth();
+  const navigate = useNavigate
+
+  function handleSignOut() {
+    logout();
+    navigate("/");
+  }
+
   return (
     <header>
       <nav>
@@ -22,12 +31,27 @@ function Header() {
           <li><Link to="/services">Services</Link></li>
           <li><Link to="/reviews">Reviews</Link></li>
           <li><Link to="/contact">Contact</Link></li>
-          <li><Link to="/admin">Admin</Link></li>
+
+          {isAuthenticated ? (
+            <>
+              <li><Link to="/admin">Admin</Link></li>
+              <li>
+                <button type="button" onClick={handleSignOut}>
+                  Sign out
+                </button>
+              </li>
+            </>
+          ) : (
+            <>
+              <li><Link to="/signin">Sign in</Link></li>
+              <li><Link to="/signup">Sign up</Link></li>
+            </>
+          )}
         </ul>
       </nav>
       <hr className="nav_line" />
     </header>
-  )
+  );
 }
 
 export default Header;

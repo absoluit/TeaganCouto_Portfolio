@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 function Footer() {
+  const { isAuthenticated } = useAuth();
+
   return (
     <footer>
       <hr className="footerLine" />
@@ -11,8 +14,13 @@ function Footer() {
         <Link to="/projects">&nbsp;Projects</Link> |
         <Link to="/services">&nbsp;Services</Link> |
         <Link to="/reviews">&nbsp;Reviews</Link> |
-        <Link to="/contact">&nbsp;Contact</Link> |
-        <Link to="/admin">&nbsp;Admin</Link>
+        <Link to="/contact">&nbsp;Contact</Link>
+        {isAuthenticated && (
+          <>
+            {" "}
+            | <Link to="/admin">&nbsp;Admin</Link>
+          </>
+        )}
       </h6>
     </footer>
   );
