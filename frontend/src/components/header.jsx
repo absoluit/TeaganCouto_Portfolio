@@ -4,7 +4,7 @@ import logo from "../assets/images/teagancouto_logo.png";
 
 function Header() {
   const { isAuthenticated, logout } = useAuth();
-  const navigate = useNavigate
+  const navigate = useNavigate();
 
   function handleSignOut() {
     logout();
