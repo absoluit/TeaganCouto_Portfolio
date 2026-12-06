@@ -114,10 +114,21 @@ The app runs at `http://localhost:5173`.
 | Variable | Where | Purpose |
 |---|---|---|
 | `ATLASDB` | Backend | MongoDB connection string |
+| `JWT_SECRET` | Backend | Secret used to sign and verify two-hour authentication tokens |
 | `PORT` | Backend | Port the server listens on (defaults to 3000) |
 | `VITE_API_URL` | Frontend | Base URL of the backend API, with no trailing slash |
  
-On Render, `VITE_API_URL` is set to the deployed backend URL. It is read at build time, so the frontend must be redeployed after changing it.
+On Render, `VITE_API_URL` is set to the deployed backend URL. It is read at build time, so the frontend must be redeployed after changing it. Keep `.env` files local; do not commit or include them in submission archives.
+
+## Authentication
+
+Users can sign up and sign in from the public pages. Passwords are hashed with bcrypt before storage, and sign-in returns a JWT that expires after two hours. The frontend stores the token in local storage and sends it as a bearer token for protected requests.
+
+Project, service, and reference create, update, and delete routes require authentication. User update and delete routes also require authentication; user signup and sign-in are public. User API responses omit the password field.
+
+## End-to-End Tests
+
+Cypress tests live in `cypress/e2e/portfolioTests.cy.js`. Run the Vite frontend and backend locally, then run `npx cypress run` from `frontend/` against `http://localhost:5173`. The suite deletes the unique test project and user it creates.
  
 ## API Endpoints
  
@@ -152,18 +163,14 @@ Errors return `success: false` with a `message`, which the frontend displays.
 | Projects | `title`, `description`, `completion` (date), `image` |
 | Services | `title`, `description` |
 | References | `name`, `testimonial`, `position`, `company` |
-| Users | `firstname`, `lastname`, `email`, `password` |
+| Users | `firstname`, `lastname`, `email`, `password` (stored as a bcrypt hash; omitted from API responses) |
  
 ## Deployment
  
 Both services are deployed on Render from this repository.
  
-- **Backend:** web service running `npm start`, with `ATLASDB` set in the environment settings.
+- **Backend:** web service running `npm start`, with `ATLASDB` and `JWT_SECRET` set in the environment settings.
 - **Frontend:** static site built with `npm run build`, with `VITE_API_URL` set and a rewrite rule from `/*` to `/index.html` so deep links work on refresh.
-## Known Limitations
- 
-- The admin area is not password protected yet. Authentication is planned for the next assignment.
-- User passwords are stored as plain text. Hashing will be added alongside authentication.
 ## Author
  
 **Teagan Couto**
