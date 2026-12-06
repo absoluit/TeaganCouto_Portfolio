@@ -1,6 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import logo from "../assets/images/teagancouto_logo.png";
 
 function Header() {
   const { isAuthenticated, logout } = useAuth();
@@ -18,7 +17,7 @@ function Header() {
         <Link className="logoLink" to="/">
           <img
             className="logo"
-            src= {logo}
+            src="/images/teagancouto_logo.png"
             alt="Teagan Couto Logo"
           />
         </Link>

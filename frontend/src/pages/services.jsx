@@ -2,6 +2,22 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { getServices } from "../services/servicesService";
 
+function getServiceImage(title) {
+  const serviceTitle = title?.toLowerCase() ?? "";
+
+  if (serviceTitle.includes("full")) {
+    return "/images/service_fullstackdev.jpg";
+  }
+  if (serviceTitle.includes("backend") || serviceTitle.includes("database")) {
+    return "/images/service_backenddev.webp";
+  }
+  if (serviceTitle.includes("web") || serviceTitle.includes("site")) {
+    return "/images/service_webdev.jpg";
+  }
+
+  return null;
+}
+
 function Services() {
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -29,14 +45,31 @@ function Services() {
         )}
 
         <div className="servicesContainer">
-          {services.map((service) => (
-            <div className="serviceCard" key={service.id}>
-              <div className="serviceTextContainer">
-                <h3 className="serviceName">{service.title}</h3>
-                <p className="serviceDescription">{service.description}</p>
+          {services.map((service) => {
+            const image = getServiceImage(service.title);
+
+            return (
+              <div
+                className={`serviceCard${image ? "" : " serviceCardTextOnly"}`}
+                key={service.id}
+              >
+                {image && (
+                  <div className="serviceImageContainer">
+                    <img
+                      className="serviceImage"
+                      src={image}
+                      alt={service.title}
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+                <div className="serviceTextContainer">
+                  <h3 className="serviceName">{service.title}</h3>
+                  <p className="serviceDescription">{service.description}</p>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 

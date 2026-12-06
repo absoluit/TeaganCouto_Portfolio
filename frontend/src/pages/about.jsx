@@ -1,11 +1,3 @@
-import portrait from "../assets/images/portrait.jpg";
-import linkedin from "../assets/images/linkedin.png";
-import github from "../assets/images/github.png";
-import gmail from "../assets/images/gmail.png";
-import resume from "../assets/images/resume.png";
-import centennial from "../assets/images/centennial.jpg";
-
-
 function About () {
   return (
     <main className="about">
@@ -33,7 +25,7 @@ function About () {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <img src={linkedin} alt="LinkedIn profile" />
+              <img src="/images/linkedin.png" alt="LinkedIn profile" />
             </a>
             
             <a
@@ -41,11 +33,11 @@ function About () {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <img src={github} alt="GitHub profile" />
+              <img src="/images/github.png" alt="GitHub profile" />
             </a>
 
             <a href="mailto:teagan.couto@gmail.com">
-              <img src={gmail} alt="Email Teagan" />
+              <img src="/images/gmail.png" alt="Email Teagan" />
             </a>
 
             <a 
@@ -53,12 +45,12 @@ function About () {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <img src={resume} alt="Resume" />
+              <img src="/images/resume.png" alt="Resume" />
             </a>
           </div>
           
           <div className="bioImage">
-            <img className="portrait" src={portrait} alt="portrait"></img>
+            <img className="portrait" src="/images/portrait.jpg" alt="portrait"></img>
           </div>
         </div>
       </section>
@@ -135,7 +127,7 @@ function About () {
           </div>
 
           <div className="educationImage">
-            <img className="centennialLogo" src={centennial} alt="Centennial College Logo"></img>
+            <img className="centennialLogo" src="/images/centennial.jpg" alt="Centennial College Logo"></img>
           </div>
         </div>
       </section>

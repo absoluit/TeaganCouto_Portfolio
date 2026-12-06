@@ -819,6 +819,14 @@ li {
   gap: 0.5rem;
 }
 
+.serviceCardTextOnly {
+  grid-template-columns: 1fr;
+}
+
+.serviceCard.serviceCardTextOnly .serviceTextContainer {
+  grid-column: 1 / -1;
+}
+
 .adminPage {
   padding: 2rem 0;
 }
