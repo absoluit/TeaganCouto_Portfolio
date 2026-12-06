@@ -399,6 +399,7 @@ li {
 
 .projectImage {
   width: 100%;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   margin: 0 0 1rem;
 }
@@ -816,6 +817,86 @@ li {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+}
+
+.adminPage {
+  padding: 2rem 0;
+}
+
+.adminList h1,
+.adminForm h1 {
+  margin: 0 0 1rem;
+}
+
+.adminAddLink,
+.adminActionButton {
+  display: inline-block;
+  border: 2px solid #333;
+  border-radius: 5px;
+  background-color: #333;
+  color: #e5dcc5;
+  font: inherit;
+  font-weight: 700;
+  padding: 0.6rem 1rem;
+  text-decoration: none;
+}
+
+.adminAddLink:hover,
+.adminAddLink:focus-visible,
+.adminActionButton:hover,
+.adminActionButton:focus-visible {
+  background-color: #e5dcc5;
+  color: #333;
+}
+
+.adminActionButton {
+  cursor: pointer;
+}
+
+.adminActionButton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.adminListItems,
+.adminDashboardLinks {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adminListItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 2px solid #7d7461;
+  border-radius: 7px;
+  background-color: #e5dcc5;
+  padding: 0.75rem 1rem;
+}
+
+.adminActions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.adminDashboardLinks a {
+  display: block;
+  border: 2px solid #7d7461;
+  border-radius: 7px;
+  background-color: #e5dcc5;
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+}
+
+.adminForm h1,
+.adminForm > p,
+.adminForm > a {
+  grid-column: 1 / -1;
 }
 
 .authError {
