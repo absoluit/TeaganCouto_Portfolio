@@ -38,34 +38,39 @@ function ProjectList() {
 
 
   return (
-    <section>
-      <h1>Projects</h1>
+    <main className="adminPage">
+      <section className="emailSection">
+        <div className="emailContainer adminList">
+          <h1>Projects</h1>
 
-      {deleteError && <p>Could not delete: {deleteError}</p>}
+          {deleteError && <p>Could not delete: {deleteError}</p>}
 
-      <Link to="/admin/projects/new">Add project</Link> 
-      
-      {projects.length === 0 ? (
-        <p>No projects.</p>
-      ) : (
-        <ul>
-          {projects.map((p) => (
-            <li key={p.id}> 
-              {p.title}{" "}
-              
-              <Link to={`/admin/projects/${p.id}/edit`}>Edit</Link>
+          <Link className="adminAddLink" to="/admin/projects/new">Add project</Link>
 
-              <button 
-                onClick={() => handleDelete(p)}
-                disabled={deletingId === p.id}
-              >
-                {deletingId === p.id ? "Deleting now" : "Delete"}
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
+          {projects.length === 0 ? (
+            <p>No projects.</p>
+          ) : (
+            <ul className="adminListItems">
+              {projects.map((p) => (
+                <li className="adminListItem" key={p.id}>
+                  <span>{p.title}</span>
+                  <div className="adminActions">
+                    <Link to={`/admin/projects/${p.id}/edit`}>Edit</Link>
+                    <button
+                      className="adminActionButton"
+                      onClick={() => handleDelete(p)}
+                      disabled={deletingId === p.id}
+                    >
+                      {deletingId === p.id ? "Deleting now" : "Delete"}
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+    </main>
   );
 }
 

@@ -63,62 +63,68 @@ function ProjectForm() {
   if (loading) return <p>Loading..</p>;
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h1>{isEdit ? "Edit project" : "Add project"}</h1>
+    <main className="adminPage">
+      <section className="emailSection">
+        <div className="emailContainer">
+          <form onSubmit={handleSubmit} className="contactForm adminForm">
+            <h1>{isEdit ? "Edit project" : "Add project"}</h1>
 
-      {error && <p>Could not save: {error}</p>}
+            {error && <p>Could not save: {error}</p>}
 
-      <div>
-        <label htmlFor="title">Title</label>
-        <input
-          id="title"
-          type="text"
-          name="title"
-          value={form.title}
-          onChange={handleChange}
-          required
-        />
-      </div>
+            <div className="formField">
+              <label htmlFor="title">Title</label>
+              <input
+                id="title"
+                type="text"
+                name="title"
+                value={form.title}
+                onChange={handleChange}
+                required
+              />
+            </div>
 
-      <div>
-        <label htmlFor="description">Description</label>
-        <textarea
-          id="description"
-          name="description"
-          value={form.description}
-          onChange={handleChange}
-          rows="4"
-          required
-        />
-      </div>
+            <div className="formField">
+              <label htmlFor="description">Description</label>
+              <textarea
+                id="description"
+                name="description"
+                value={form.description}
+                onChange={handleChange}
+                rows="4"
+                required
+              />
+            </div>
 
-      <div>
-        <label htmlFor="completion">Completion date</label>
-        <input
-          id="completion"
-          type="date"
-          name="completion"
-          value={form.completion}
-          onChange={handleChange}
-        />
-      </div>
+            <div className="formField">
+              <label htmlFor="completion">Completion date</label>
+              <input
+                id="completion"
+                type="date"
+                name="completion"
+                value={form.completion}
+                onChange={handleChange}
+              />
+            </div>
 
-      <div>
-        <label htmlFor="image">Image (optional)</label>
-        <input
-          id="image"
-          type="text"
-          name="image"
-          value={form.image}
-          onChange={handleChange}
-        />
-      </div>
+            <div className="formField">
+              <label htmlFor="image">Image (optional)</label>
+              <input
+                id="image"
+                type="text"
+                name="image"
+                value={form.image}
+                onChange={handleChange}
+              />
+            </div>
 
-      <button type="submit" disabled={saving}>
-        {saving ? "Saving now." : isEdit ? "Save changes" : "Save project"}
-      </button>
-      <Link to="/admin/projects">Cancel</Link>
-    </form>
+            <button type="submit" className="formSubmitButton" disabled={saving}>
+              {saving ? "Saving now." : isEdit ? "Save changes" : "Save project"}
+            </button>
+            <Link to="/admin/projects">Cancel</Link>
+          </form>
+        </div>
+      </section>
+    </main>
   );
 }
 

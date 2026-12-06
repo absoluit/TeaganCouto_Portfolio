@@ -63,62 +63,68 @@ function ReferenceForm() {
   if (loading) return <p>Loading..</p>;
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h1>{isEdit ? "Edit reference" : "Add reference"}</h1>
+    <main className="adminPage">
+      <section className="emailSection">
+        <div className="emailContainer">
+          <form onSubmit={handleSubmit} className="contactForm adminForm">
+            <h1>{isEdit ? "Edit reference" : "Add reference"}</h1>
 
-      {error && <p>Could not save: {error}</p>}
+            {error && <p>Could not save: {error}</p>}
 
-      <div>
-        <label htmlFor="name">Name</label>
-        <input
-          id="name"
-          type="text"
-          name="name"
-          value={form.name}
-          onChange={handleChange}
-          required
-        />
-      </div>
+            <div className="formField">
+              <label htmlFor="name">Name</label>
+              <input
+                id="name"
+                type="text"
+                name="name"
+                value={form.name}
+                onChange={handleChange}
+                required
+              />
+            </div>
 
-      <div>
-        <label htmlFor="position">Position</label>
-        <input
-          id="position"
-          type="text"
-          name="position"
-          value={form.position}
-          onChange={handleChange}
-        />
-      </div>
+            <div className="formField">
+              <label htmlFor="position">Position</label>
+              <input
+                id="position"
+                type="text"
+                name="position"
+                value={form.position}
+                onChange={handleChange}
+              />
+            </div>
 
-      <div>
-        <label htmlFor="company">Company</label>
-        <input
-          id="company"
-          type="text"
-          name="company"
-          value={form.company}
-          onChange={handleChange}
-        />
-      </div>
+            <div className="formField">
+              <label htmlFor="company">Company</label>
+              <input
+                id="company"
+                type="text"
+                name="company"
+                value={form.company}
+                onChange={handleChange}
+              />
+            </div>
 
-      <div>
-        <label htmlFor="testimonial">Testimonial</label>
-        <textarea
-          id="testimonial"
-          name="testimonial"
-          value={form.testimonial}
-          onChange={handleChange}
-          rows="4"
-          required
-        />
-      </div>
+            <div className="formField">
+              <label htmlFor="testimonial">Testimonial</label>
+              <textarea
+                id="testimonial"
+                name="testimonial"
+                value={form.testimonial}
+                onChange={handleChange}
+                rows="4"
+                required
+              />
+            </div>
 
-      <button type="submit" disabled={saving}>
-        {saving ? "Saving now." : isEdit ? "Save changes" : "Save reference"}
-      </button>
-      <Link to="/admin/references">Cancel</Link>
-    </form>
+            <button type="submit" className="formSubmitButton" disabled={saving}>
+              {saving ? "Saving now." : isEdit ? "Save changes" : "Save reference"}
+            </button>
+            <Link to="/admin/references">Cancel</Link>
+          </form>
+        </div>
+      </section>
+    </main>
   );
 }
 

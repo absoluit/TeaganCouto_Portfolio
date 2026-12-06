@@ -36,31 +36,39 @@ function ServiceList() {
   if (error) return <p>Something went wrong: {error}</p>;
 
   return (
-    <section>
-      <h1>Services</h1>
+    <main className="adminPage">
+      <section className="emailSection">
+        <div className="emailContainer adminList">
+          <h1>Services</h1>
 
-      {deleteError && <p>Could not delete: {deleteError}</p>}
+          {deleteError && <p>Could not delete: {deleteError}</p>}
 
-      <Link to="/admin/services/new">Add service</Link>
+          <Link className="adminAddLink" to="/admin/services/new">Add service</Link>
 
-      {services.length === 0 ? (
-        <p>No services.</p>
-      ) : (
-        <ul>
-          {services.map((p) => (
-            <li key={p.id}>
-              {p.title} <Link to={`/admin/services/${p.id}/edit`}>Edit</Link>
-              <button
-                onClick={() => handleDelete(p)}
-                disabled={deletingId === p.id}
-              >
-                {deletingId === p.id ? "Deleting now" : "Delete"}
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
+          {services.length === 0 ? (
+            <p>No services.</p>
+          ) : (
+            <ul className="adminListItems">
+              {services.map((p) => (
+                <li className="adminListItem" key={p.id}>
+                  <span>{p.title}</span>
+                  <div className="adminActions">
+                    <Link to={`/admin/services/${p.id}/edit`}>Edit</Link>
+                    <button
+                      className="adminActionButton"
+                      onClick={() => handleDelete(p)}
+                      disabled={deletingId === p.id}
+                    >
+                      {deletingId === p.id ? "Deleting now" : "Delete"}
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+    </main>
   );
 }
 

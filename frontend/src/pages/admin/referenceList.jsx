@@ -36,31 +36,39 @@ function ReferenceList() {
   if (error) return <p>Something went wrong: {error}</p>;
 
   return (
-    <section>
-      <h1>References</h1>
+    <main className="adminPage">
+      <section className="emailSection">
+        <div className="emailContainer adminList">
+          <h1>References</h1>
 
-      {deleteError && <p>Could not delete: {deleteError}</p>}
+          {deleteError && <p>Could not delete: {deleteError}</p>}
 
-      <Link to="/admin/references/new">Add reference</Link>
+          <Link className="adminAddLink" to="/admin/references/new">Add reference</Link>
 
-      {references.length === 0 ? (
-        <p>No references.</p>
-      ) : (
-        <ul>
-          {references.map((p) => (
-            <li key={p.id}>
-              {p.name} <Link to={`/admin/references/${p.id}/edit`}>Edit</Link>
-              <button
-                onClick={() => handleDelete(p)}
-                disabled={deletingId === p.id}
-              >
-                {deletingId === p.id ? "Deleting now" : "Delete"}
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
+          {references.length === 0 ? (
+            <p>No references.</p>
+          ) : (
+            <ul className="adminListItems">
+              {references.map((p) => (
+                <li className="adminListItem" key={p.id}>
+                  <span>{p.name}</span>
+                  <div className="adminActions">
+                    <Link to={`/admin/references/${p.id}/edit`}>Edit</Link>
+                    <button
+                      className="adminActionButton"
+                      onClick={() => handleDelete(p)}
+                      disabled={deletingId === p.id}
+                    >
+                      {deletingId === p.id ? "Deleting now" : "Delete"}
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+    </main>
   );
 }
 

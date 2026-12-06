@@ -67,66 +67,72 @@ function UserForm() {
   if (loading) return <p>Loading..</p>;
 
   return (
-    <form onSubmit={handleSubmit}>
-      <h1>{isEdit ? "Edit user" : "Add user"}</h1>
+    <main className="adminPage">
+      <section className="emailSection">
+        <div className="emailContainer">
+          <form onSubmit={handleSubmit} className="contactForm adminForm">
+            <h1>{isEdit ? "Edit user" : "Add user"}</h1>
 
-      {error && <p>Could not save: {error}</p>}
+            {error && <p>Could not save: {error}</p>}
 
-      <div>
-        <label htmlFor="firstname">Firstname</label>
-        <input
-          id="firstname"
-          type="text"
-          name="firstname"
-          value={form.firstname}
-          onChange={handleChange}
-          required
-        />
-      </div>
+            <div className="formField">
+              <label htmlFor="firstname">Firstname</label>
+              <input
+                id="firstname"
+                type="text"
+                name="firstname"
+                value={form.firstname}
+                onChange={handleChange}
+                required
+              />
+            </div>
 
-      <div>
-        <label htmlFor="lastname">Lastname</label>
-        <input
-          id="lastname"
-          type="text"
-          name="lastname"
-          value={form.lastname}
-          onChange={handleChange}
-          required
-        />
-      </div>
+            <div className="formField">
+              <label htmlFor="lastname">Lastname</label>
+              <input
+                id="lastname"
+                type="text"
+                name="lastname"
+                value={form.lastname}
+                onChange={handleChange}
+                required
+              />
+            </div>
 
-      <div>
-        <label htmlFor="email">Email</label>
-        <input
-          id="email"
-          type="email"
-          name="email"
-          value={form.email}
-          onChange={handleChange}
-          required
-        />
-      </div>
+            <div className="formField">
+              <label htmlFor="email">Email</label>
+              <input
+                id="email"
+                type="email"
+                name="email"
+                value={form.email}
+                onChange={handleChange}
+                required
+              />
+            </div>
 
-      <div>
-        <label htmlFor="password">
-          {isEdit ? "New password (leave blank to leave current)" : "Password"}
-        </label>
-        <input
-          id="password"
-          type="password"
-          name="password"
-          value={form.password}
-          onChange={handleChange}
-          required={!isEdit}
-        />
-      </div>
+            <div className="formField">
+              <label htmlFor="password">
+                {isEdit ? "New password (leave blank to leave current)" : "Password"}
+              </label>
+              <input
+                id="password"
+                type="password"
+                name="password"
+                value={form.password}
+                onChange={handleChange}
+                required={!isEdit}
+              />
+            </div>
 
-      <button type="submit" disabled={saving}>
-        {saving ? "Saving now." : isEdit ? "Save changes" : "Save user"}
-      </button>
-      <Link to="/admin/users">Cancel</Link>
-    </form>
+            <button type="submit" className="formSubmitButton" disabled={saving}>
+              {saving ? "Saving now." : isEdit ? "Save changes" : "Save user"}
+            </button>
+            <Link to="/admin/users">Cancel</Link>
+          </form>
+        </div>
+      </section>
+    </main>
   );
 }
 

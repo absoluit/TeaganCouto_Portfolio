@@ -1,7 +1,7 @@
 // date to make each test unique
 const date = Date.now();
 const user = {
-  firstname: "Tester",
+  firstname: `Tester${date}`,
   lastname: "Tony",
   email: `tony${date}@example.com`,
   password: "testpass12345",
@@ -58,11 +58,25 @@ describe("Portfolio Web Application", () => {
     cy.contains(`${projectTitle} edited`).should("be.visible");
   });
 
-  it("5. signs out", () => {
+  it("5. deletes test data and signs out", () => {
     cy.visit("/signin");
     cy.get("#email").type(user.email);
     cy.get("#password").type(user.password);
     cy.contains("button", "Sign in").click();
+    cy.url().should("include", "/admin");
+
+    cy.visit("/admin/projects");
+    cy.on("window:confirm", () => true);
+    cy.contains("li", `${projectTitle} edited`)
+      .contains("button", "Delete")
+      .click();
+    cy.contains("li", `${projectTitle} edited`).should("not.exist");
+
+    cy.visit("/admin/users");
+    cy.contains("li", `${user.firstname} ${user.lastname}`)
+      .contains("button", "Delete")
+      .click();
+    cy.contains("li", `${user.firstname} ${user.lastname}`).should("not.exist");
 
     cy.contains("button", "Sign out").click();
     cy.url().should("not.include", "/admin");

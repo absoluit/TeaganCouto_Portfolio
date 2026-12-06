@@ -36,31 +36,39 @@ function UserList() {
   if (error) return <p>Something went wrong: {error}</p>;
 
   return (
-    <section>
-      <h1>Users</h1>
+    <main className="adminPage">
+      <section className="emailSection">
+        <div className="emailContainer adminList">
+          <h1>Users</h1>
 
-      {deleteError && <p>Could not delete: {deleteError}</p>}
+          {deleteError && <p>Could not delete: {deleteError}</p>}
 
-      <Link to="/admin/users/new">Add user</Link>
+          <Link className="adminAddLink" to="/admin/users/new">Add user</Link>
 
-      {users.length === 0 ? (
-        <p>No users.</p>
-      ) : (
-        <ul>
-          {users.map((p) => (
-            <li key={p.id}>
-              {p.firstname} {p.lastname} <Link to={`/admin/users/${p.id}/edit`}>Edit</Link>
-              <button
-                onClick={() => handleDelete(p)}
-                disabled={deletingId === p.id}
-              >
-                {deletingId === p.id ? "Deleting now" : "Delete"}
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
+          {users.length === 0 ? (
+            <p>No users.</p>
+          ) : (
+            <ul className="adminListItems">
+              {users.map((p) => (
+                <li className="adminListItem" key={p.id}>
+                  <span>{p.firstname} {p.lastname}</span>
+                  <div className="adminActions">
+                    <Link to={`/admin/users/${p.id}/edit`}>Edit</Link>
+                    <button
+                      className="adminActionButton"
+                      onClick={() => handleDelete(p)}
+                      disabled={deletingId === p.id}
+                    >
+                      {deletingId === p.id ? "Deleting now" : "Delete"}
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+    </main>
   );
 }
 

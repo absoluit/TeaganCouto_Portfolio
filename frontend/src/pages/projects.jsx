@@ -34,6 +34,9 @@ function Projects() {
                   className="projectImage"
                   src={project.image}
                   alt={project.title}
+                  width="640"
+                  height="360"
+                  loading="lazy"
                 />
               )}
               <h3 className="projectName">{project.title}</h3>
