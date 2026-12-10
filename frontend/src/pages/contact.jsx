@@ -32,11 +32,12 @@ function Contact() {
 
   return (
     <main className="contact">
-      {/* The contact form gives visitors a direct way to send a message. */}
-      <section className="emailSection">
-        <div className="emailTitleContainer">
-          <h2 className="emailTitle">Email</h2>
-        </div>
+      <section className="textDocument">
+        <header className="documentHeader">
+          <span>contact.txt</span>
+          <span>Plain text</span>
+        </header>
+        <h1>Contact</h1>
 
         <div className="emailContainer">
           {submitted && (

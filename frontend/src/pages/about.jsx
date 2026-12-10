@@ -1,12 +1,13 @@
 function About () {
   return (
     <main className="about">
-      {/* The About page introduces Teagan Couto (me) and provides background information. */}
-      <div className="aboutTitle">
-        <h2>About Me</h2>
-      </div>
-      {/* Personal background and links to social profiles and resume. */}
-      <section className="bio">
+      <article className="markdownDocument">
+        <header className="documentHeader">
+          <span>about.md</span>
+          <span>Markdown</span>
+        </header>
+        <h1>About Me</h1>
+        <section className="bio">
         <div className="bioContainer">
           <div className="bioText">
             <h2 className="bioTitle">Bite-sized Bio</h2>
@@ -53,11 +54,11 @@ function About () {
             <img className="portrait" src="/images/portrait.webp" alt="portrait" width="400" height="400" decoding="async"></img>
           </div>
         </div>
-      </section>
+        </section>
 
 
       {/* Skills are grouped by the type of work or technology involved. */}
-      <section className="skills">
+        <section className="skills">
         <div className="skillsContainer">
           <div className="skillsText">
             <h2 className="skillsTitle">Skills</h2>
@@ -110,11 +111,11 @@ function About () {
             </div>
           </div>
         </div>
-      </section>
+        </section>
 
 
       {/* Education details round out the background section. */}
-      <section className="education">
+        <section className="education">
         <div className="educationContainer">
           <div className="educationText">
             <h2 className="educationTitle">Education</h2>
@@ -130,7 +131,8 @@ function About () {
             <img className="centennialLogo" src="/images/centennial.webp" alt="Centennial College Logo" width="320" height="103" loading="lazy" decoding="async"></img>
           </div>
         </div>
-      </section>
+        </section>
+      </article>
     </main>
   );
 }

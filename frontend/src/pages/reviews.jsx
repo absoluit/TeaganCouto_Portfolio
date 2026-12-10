@@ -17,9 +17,7 @@ function Reviews() {
     <main className="reviews">
       {/* Testimonials are loaded from the database. */}
       <section className="reviewsSection">
-        <div className="reviewsTitleContainer">
-          <h2 className="reviewsTitle">References</h2>
-        </div>
+        <h1>reviews/</h1>
 
         {loading && <p>One moment..</p>}
         {error && <p>Something went wrong: {error}</p>}
@@ -27,18 +25,14 @@ function Reviews() {
           <p>No references yet.</p>
         )}
 
-        <div className="reviewsContainer">
+        <div className="fileList">
           {references.map((reference) => (
-            <div className="reviewCard" key={reference.id}>
-              <h3 className="reviewName">{reference.name}</h3>
-              <p className="reviewText">{reference.testimonial}</p>
-              {reference.position && (
-                <p className="reviewPosition">{reference.position}</p>
-              )}
-              {reference.company && (
-                <p className="reviewCompany">{reference.company}</p>
-              )}
-            </div>
+            <article className="fileEntry" key={reference.id}>
+              <h2><span aria-hidden="true">▤</span> {reference.name}</h2>
+              {reference.position && <p className="fileMeta">{reference.position}</p>}
+              {reference.company && <p className="fileMeta">{reference.company}</p>}
+              <p>{reference.testimonial}</p>
+            </article>
           ))}
         </div>
       </section>

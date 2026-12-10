@@ -1,58 +1,143 @@
-import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
-function Header() {
+function Header({ projects, isAdminPage }) {
   const { isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [projectsExpanded, setProjectsExpanded] = useState(
+    location.pathname === "/" || location.pathname.startsWith("/projects"),
+  );
+  const [menuOpen, setMenuOpen] = useState(false);
+  const currentPath = location.pathname;
 
   function handleSignOut() {
     logout();
+    setMenuOpen(false);
     navigate("/");
   }
 
+  function isActive(path) {
+    return currentPath === path;
+  }
+
+  function closeMenu() {
+    setMenuOpen(false);
+  }
+
   return (
-    <header>
-      <nav>
-        {/* The logo stays visible while the main page links sit beside it. */}
-        <Link className="logoLink" to="/">
-          <img
-            className="logo"
-            src="/images/teagancouto_logo.webp"
-            alt="Teagan Couto Logo"
-            width="128"
-            height="128"
-            decoding="async"
-          />
+    <>
+      <button
+        className="menuToggle"
+        type="button"
+        aria-expanded={menuOpen}
+        aria-controls="siteSidebar"
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        {menuOpen ? "Close menu" : "Menu"}
+      </button>
+      {menuOpen && (
+        <button
+          className="sidebarBackdrop"
+          type="button"
+          aria-label="Close navigation menu"
+          onClick={closeMenu}
+        />
+      )}
+      <aside
+        className={`sidebar${menuOpen ? " sidebarOpen" : ""}`}
+        id="siteSidebar"
+      >
+        <Link className="sidebarBrand" to="/" onClick={closeMenu}>
+          Teagan Couto
         </Link>
 
-        {/* These links match the routes configured in App.jsx. */}
-        <ul className="navText">
-          <li><Link to="/">Home</Link></li>
-          <li><Link to="/about">About</Link></li>
-          <li><Link to="/projects">Projects</Link></li>
-          <li><Link to="/services">Services</Link></li>
-          <li><Link to="/reviews">Reviews</Link></li>
-          <li><Link to="/contact">Contact</Link></li>
+        <nav className="fileTree" aria-label="Main navigation">
+          <Link className="treeRoot" to="/" onClick={closeMenu}>
+            <span aria-hidden="true">▾</span> teagan-couto
+          </Link>
+          <ul className="treeItems">
+            <li>
+              <Link
+                className={`treeLink${isActive("/about") ? " active" : ""}`}
+                to="/about"
+                onClick={closeMenu}
+              >
+                about.md
+              </Link>
+            </li>
+            <li>
+              <button
+                className={`treeLink treeFolder${currentPath.startsWith("/projects") ? " active" : ""}`}
+                type="button"
+                aria-expanded={projectsExpanded}
+                onClick={() => setProjectsExpanded((expanded) => !expanded)}
+              >
+                <span aria-hidden="true">{projectsExpanded ? "▾" : "▸"}</span>
+                projects/
+              </button>
+              {projectsExpanded && !isAdminPage && (
+                <ul className="treeChildren">
+                  {projects.map((project) => (
+                    <li key={project.id}>
+                      <Link
+                        to="/projects"
+                        state={{ selectedProjectId: project.id }}
+                        onClick={closeMenu}
+                      >
+                        {project.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+            <li>
+              <Link
+                className={`treeLink${isActive("/services") ? " active" : ""}`}
+                to="/services"
+                onClick={closeMenu}
+              >
+                services/
+              </Link>
+            </li>
+            <li>
+              <Link
+                className={`treeLink${isActive("/reviews") ? " active" : ""}`}
+                to="/reviews"
+                onClick={closeMenu}
+              >
+                reviews/
+              </Link>
+            </li>
+            <li>
+              <Link
+                className={`treeLink${isActive("/contact") ? " active" : ""}`}
+                to="/contact"
+                onClick={closeMenu}
+              >
+                contact.txt
+              </Link>
+            </li>
+          </ul>
+        </nav>
 
+        <nav className="sidebarAuth" aria-label="Account navigation">
           {isAuthenticated ? (
             <>
-              <li><Link to="/admin">Admin</Link></li>
-              <li>
-                <button type="button" onClick={handleSignOut}>
-                  Sign out
-                </button>
-              </li>
+              <Link to="/admin" onClick={closeMenu}>Admin</Link>
+              <button type="button" onClick={handleSignOut}>Sign out</button>
             </>
           ) : (
             <>
-              <li><Link to="/signin">Sign in</Link></li>
-              <li><Link to="/signup">Sign up</Link></li>
+              <Link to="/signin" onClick={closeMenu}>Sign in</Link>
+              <Link to="/signup" onClick={closeMenu}>Sign up</Link>
             </>
           )}
-        </ul>
-      </nav>
-      <hr className="nav_line" />
-    </header>
+        </nav>
+      </aside>
+    </>
   );
 }
 
