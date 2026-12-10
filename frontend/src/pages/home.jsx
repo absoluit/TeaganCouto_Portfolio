@@ -56,6 +56,10 @@ function Home() {
                   className="featuredProjectImage"
                   src={project.image}
                   alt={project.title}
+                  width="640"
+                  height="360"
+                  loading="lazy"
+                  decoding="async"
                 />
               )}
               <h3 className="featuredProjectName">{project.title}</h3>

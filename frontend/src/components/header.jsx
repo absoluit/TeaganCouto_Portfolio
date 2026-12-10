@@ -17,8 +17,11 @@ function Header() {
         <Link className="logoLink" to="/">
           <img
             className="logo"
-            src="/images/teagancouto_logo.png"
+            src="/images/teagancouto_logo.webp"
             alt="Teagan Couto Logo"
+            width="128"
+            height="128"
+            decoding="async"
           />
         </Link>
 

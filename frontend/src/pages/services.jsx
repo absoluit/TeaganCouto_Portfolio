@@ -6,13 +6,13 @@ function getServiceImage(title) {
   const serviceTitle = title?.toLowerCase() ?? "";
 
   if (serviceTitle.includes("full")) {
-    return "/images/service_fullstackdev.jpg";
+    return "/images/service_fullstackdev.webp";
   }
   if (serviceTitle.includes("backend") || serviceTitle.includes("database")) {
     return "/images/service_backenddev.webp";
   }
   if (serviceTitle.includes("web") || serviceTitle.includes("site")) {
-    return "/images/service_webdev.jpg";
+    return "/images/service_webdev.webp";
   }
 
   return null;
@@ -59,7 +59,10 @@ function Services() {
                       className="serviceImage"
                       src={image}
                       alt={service.title}
+                      width="400"
+                      height="500"
                       loading="lazy"
+                      decoding="async"
                     />
                   </div>
                 )}

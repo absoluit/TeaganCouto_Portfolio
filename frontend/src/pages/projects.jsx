@@ -37,6 +37,7 @@ function Projects() {
                   width="640"
                   height="360"
                   loading="lazy"
+                  decoding="async"
                 />
               )}
               <h3 className="projectName">{project.title}</h3>
